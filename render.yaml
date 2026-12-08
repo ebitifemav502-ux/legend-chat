@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: legend-chat-app
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render's edge proxy is the one trusted hop for this deployment.
+      # Change this only if you add another proxy/CDN in front of Render.
+      - key: TRUST_PROXY_HOPS
+        value: "1"
+      # Set these securely in Render during the initial Blueprint setup.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_PUBLISHABLE_KEY
+        sync: false
